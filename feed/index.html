@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>WSS Robotics Feed</title>
+  <link rel="stylesheet" href="stylesheet/app.css">
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">
+      <svg viewBox="0 0 24 24">
+        <rect x="2" y="2" width="20" height="20" rx="4"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="18" cy="6" r="1.5"/>
+      </svg>
+      WSS Robotics Feed
+    </div>
+    <span class="id-display" id="idDisplay">#44293</span>
+  </div>
+
+  <div class="container" id="postsContainer">
+    <div class="loading">Loading posts...</div>
+  </div>
+
+  <div class="footer">© 2026 WSS Robotics Feed · All rights reserved</div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "./metadata/": "./metadata/"
+      }
+    }
+  </script>
+  <script type="module" src="view.js"></script>
+</body>
+</html>

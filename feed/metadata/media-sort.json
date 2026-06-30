@@ -1,0 +1,308 @@
+{
+  "media": [
+    {
+      "id": 44293,
+      "title": "WSS Robo Warriors",
+      "description": "WSS Robo warriors versus other schools in robotics competition \n Attempting to navigate autonomously through obstacles and complete tasks",
+      "path": "media/VID-20260627-WA0025.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44294,
+      "title": "Bring out the big guns!",
+      "description": "Huge humanbots came out to NIHERST Robotics competition",
+      "path": "media/VID-20260627-WA0024.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44295,
+      "title": "Celebration and Victory",
+      "description": "Whats in the box? The team celebrates their win at the robotics competition",
+      "path": "media/VID-20260627-WA0014.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44296,
+      "title": "Testing out shooting mechanism",
+      "description": "Inputting the ball into the shoot and using the flywheel to get it in the goal",
+      "path": "media/VID-20260618-WA0033.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44297,
+      "title": "WHAT A SCORE!!!!!!!!!!",
+      "description": "Shoot the ball into the goal without an issue, clean and precise",
+      "path": "media/VID-20260618-WA0032.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44298,
+      "title": "Patience is key",
+      "description": "After Jevaughn took a minute to get it upto the flywheel, it shot in and completely destroyed the goal.",
+      "path": "media/VID-20260611-WA0007.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44299,
+      "title": "Lil Drive",
+      "description": "Planning the competition strategy",
+      "path": "media/VID-20260611-WA0006.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44305,
+      "title": "Gripper Test",
+      "description": "Testing the end effector grip strength",
+      "path": "media/VID-20260606-WA0025.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44306,
+      "title": "Motor Tuning",
+      "description": "Fine tuning motor PID parameters",
+      "path": "media/VID-20260606-WA0022.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44307,
+      "title": "BTS",
+      "description": "Behind the scenes of Bigford getting interviewed by the media team",
+      "path": "media/VID-20260606-WA0021.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44308,
+      "title": "Fast hands?",
+      "description": "Timelapse of the team assembling the robot in record time",
+      "path": "media/VID-20260606-WA0019.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44310,
+      "title": "Assemble Time",
+      "description": "Assembled motor with gearbox",
+      "path": "media/VID-20260606-WA0017.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44311,
+      "title": "Testing everytime we get a new part",
+      "description": "Testing new motor installation and functionality",
+      "path": "media/VID-20260606-WA0016.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44312,
+      "title": "Seperating task makes workload easier",
+      "description": "While Dimitri working on the chail, Keyshaun is working on the shield upfront",
+      "path": "media/VID-20260606-WA0015.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44313,
+      "title": "Observation and testing",
+      "description": "Observing and learning other robot mechanics to improve our own robot",
+      "path": "media/VID-20260606-WA0014.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44317,
+      "title": "Morning Build",
+      "description": "Morning assembly and testing session",
+      "path": "media/VID_20260618_110644_compressed.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44319,
+      "title": "Afternoon discussion with Physics!",
+      "description": "Afternoon testing and discussion with Physics teacher about the robot's performance",
+      "path": "media/VID_20260618_110452_compressed.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44321,
+      "title": "Early Prototype ",
+      "description": "First prototype",
+      "path": "media/VID_20260606_111001_compressed.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44322,
+      "title": "Team Photo",
+      "description": "Team with robot after competition",
+      "path": "media/IMG-20260627-WA0032.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44323,
+      "title": "Awards Closeup",
+      "description": "Detailed view of the 3d printer and connect award 2026",
+      "path": "media/IMG-20260627-WA0031.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44325,
+      "title": "ROBOTICS!",
+      "description": "1 picture, many smartheads lol",
+      "path": "media/IMG-20260627-WA0029.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44326,
+      "title": "Competition Time",
+      "description": "Waterlooo Robo warriors getting ready to dominate on the field",
+      "path": "media/IMG-20260627-WA0028.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44327,
+      "title": "Whats Robotics without Phycis and Info Tech?",
+      "description": "Mr. Ramdahin and Mr, Bridgemohan taking a picture with the award",
+      "path": "media/IMG-20260627-WA0027.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44328,
+      "title": "WATER WARRIORS ASSEMBLED!",
+      "description": "The whole team gathered around the awards after the competition, celebrating their victory",
+      "path": "media/IMG-20260627-WA0026.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44329,
+      "title": "So many ideas wanna come out",
+      "description": "Keyshaun listening to the ideas from both mentors while trying to focus lol",
+      "path": "media/IMG-20260627-WA0023.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44330,
+      "title": "Team Selfie",
+      "description": "Team selfie with robot",
+      "path": "media/IMG-20260627-WA0000.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44331,
+      "title": "Model",
+      "description": "3D CAD model of the robot",
+      "path": "media/IMG-20260618-WA0031.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44332,
+      "title": "Exploded View",
+      "description": "Exploded view of all parts",
+      "path": "media/IMG-20260618-WA0029.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44335,
+      "title": "The big 3",
+      "description": "The big three taking a picture of the prototype before the competition",
+      "path": "media/IMG-20260606-WA0010.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44336,
+      "title": "Work Review",
+      "description": "Reviewing the robot structure and design before final assembly",
+      "path": "media/IMG-20260606-WA0008.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44338,
+      "title": "Mentor Pic",
+      "description": "Picture includes, Mr. Ramdahin, Mr. Bridgemohan and Mr. Babwah. Love there support!",
+      "path": "media/IMG-20260426-WA0018.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44339,
+      "title": "Part Sorting",
+      "description": "Organizing all robot parts",
+      "path": "media/IMG-20260426-WA0013.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44340,
+      "title": "Waterloo Schrimage",
+      "description": "Other schools at Waterloo Secondary School Robotics Schrimage",
+      "path": "media/IMG-20260426-WA0011.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44341,
+      "title": "Discussion with other schools",
+      "description": "Helping out other schools with there journaling. Love communicating our ideas to others.",
+      "path": "media/IMG-20260426-WA0010.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44343,
+      "title": "Beautiful Light",
+      "description": "Robot Competition in the arena",
+      "path": "media/IMG_20260627_080046.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44344,
+      "title": "Evening Build",
+      "description": "Building late into the evening",
+      "path": "media/IMG_20260625_134702.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44347,
+      "title": "Dimitri with the big guns!",
+      "description": "Dimitri holding the robot days before the competition, he is STRONG I must say",
+      "path": "media/20260625_134213.jpg",
+      "type": "jpg",
+      "icon": "icons/wssrobotics.png"
+    },
+    {
+      "id": 44351,
+      "title": "Early Demo Compressed",
+      "description": "Early demo - optimized",
+      "path": "media/20260605_130835_compressed.mp4",
+      "type": "mp4",
+      "icon": "icons/wssrobotics.png"
+    }
+  ]
+}

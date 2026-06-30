@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>WSS Robotics Club | Waterloo Secondary School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="canva/index.css">
+    <style>
+        .intro-icon {
+            width: auto;
+            max-width: 35vw;
+            min-width: 220px;
+            height: auto;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #video-stage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000000;
+            z-index: 250;
+            transition: opacity 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        #video-stage video {
+            width: auto;
+            height: auto;
+            max-width: 50vw;
+            min-width: 400px;
+            object-fit: contain;
+            border: 1px solid #2A2F38;
+            border-radius: 12px;
+        }
+        @keyframes enlargeFaster {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.12); }
+        }
+        .enlarge-video {
+            animation: enlargeFaster 3s ease-out forwards;
+        }
+        @media (max-width: 640px) {
+            .intro-icon {
+                min-width: 180px;
+                max-width: 60vw;
+            }
+            #video-stage video {
+                min-width: 280px;
+                max-width: 85vw;
+                border-radius: 8px;
+            }
+        }
+
+        .hub-bg {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        .bg-video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hub-overlay {
+            position: relative;
+            z-index: 2;
+            background: rgba(5, 7, 10, 0.72);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 2.5rem;
+        }
+
+        .nav-pill, .logo-area, .mode-switch {
+            opacity: 0;
+            transform: translateY(-12px);
+            transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+        }
+        .hero-block {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: opacity 0.55s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.55s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .hub-footer {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        .future-sections .section-card {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .hub-bg.animate-in .nav-pill,
+        .hub-bg.animate-in .logo-area,
+        .hub-bg.animate-in .mode-switch {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hub-bg.animate-in .hero-block {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .hub-bg.animate-in .hub-footer {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hub-bg.animate-in .future-sections .section-card {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hub-bg.animate-in .nav-pill:nth-child(1) { transition-delay: 0.02s; }
+        .hub-bg.animate-in .nav-pill:nth-child(2) { transition-delay: 0.06s; }
+        .hub-bg.animate-in .nav-pill:nth-child(3) { transition-delay: 0.10s; }
+        .hub-bg.animate-in .nav-pill:nth-child(4) { transition-delay: 0.14s; }
+        .hub-bg.animate-in .nav-pill:nth-child(5) { transition-delay: 0.18s; }
+        .hub-bg.animate-in .nav-pill:nth-child(6) { transition-delay: 0.22s; }
+        .hub-bg.animate-in .nav-pill:nth-child(7) { transition-delay: 0.26s; }
+        .hub-bg.animate-in .logo-area { transition-delay: 0s; }
+        .hub-bg.animate-in .mode-switch { transition-delay: 0.3s; }
+        .hub-bg.animate-in .hero-block { transition-delay: 0.12s; }
+        .hub-bg.animate-in .hub-footer { transition-delay: 0.2s; }
+        .hub-bg.animate-in .future-sections .section-card:nth-child(1) { transition-delay: 0.08s; }
+        .hub-bg.animate-in .future-sections .section-card:nth-child(2) { transition-delay: 0.16s; }
+        .hub-bg.animate-in .future-sections .section-card:nth-child(3) { transition-delay: 0.24s; }
+        .hub-bg.animate-in .future-sections .section-card:nth-child(4) { transition-delay: 0.32s; }
+
+        body.detail-mode .nav-pill,
+        body.detail-mode .logo-area,
+        body.detail-mode .mode-switch,
+        body.detail-mode .hero-block,
+        body.detail-mode .hub-footer,
+        body.detail-mode .future-sections .section-card {
+            transition: none;
+            opacity: 1;
+            transform: none;
+        }
+        body.detail-mode .hub-bg.animate-in * {
+            transition: none !important;
+        }
+
+        #intro-screen {
+            transition: opacity 0.4s ease-out;
+        }
+        #hub-container {
+            transition: opacity 0.4s ease-out;
+        }
+        .loop-fade-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            opacity: 0;
+            transition: opacity 0.4s ease-out;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Team Popup Styles */
+        .team-popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .team-popup-overlay.active {
+            display: flex;
+        }
+        .team-popup {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(12, 16, 24, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            padding: 2.5rem;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .team-popup-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: #8a9ab0;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 0.5rem;
+            line-height: 1;
+        }
+        .team-popup-close:hover {
+            color: #ffffff;
+        }
+        .team-popup img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            margin-bottom: 1.5rem;
+        }
+        .team-popup h2 {
+            color: #e0ecff;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+        .team-popup p {
+            color: #b0c8df;
+            font-weight: 300;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        .team-popup .highlight {
+            color: #7bbfff;
+            font-weight: 500;
+        }
+        .team-popup .sub {
+            color: #6d8bb0;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        @media (max-width: 640px) {
+            .team-popup {
+                padding: 1.5rem;
+                border-radius: 24px;
+            }
+            .team-popup h2 {
+                font-size: 1.4rem;
+            }
+            .team-popup p {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="intro-screen">
+        <div class="intro-content">
+            <img class="intro-icon" src="keysets/icointro.png" alt="WSS Robotics insignia">
+            <div class="intro-title">WSS Robotics Club</div>
+            <div class="intro-click">CLICK ANYWHERE TO CONTINUE</div>
+        </div>
+        <div id="video-stage" style="display: none;"></div>
+    </div>
+    <div id="hub-container" style="display: none; opacity: 0;">
+        <div class="hub-bg">
+            <div class="bg-video-container" id="bgVideoContainer">
+                <video class="bg-video" id="bgVideo" src="keysets/home.mp4" muted playsinline preload="auto" loop></video>
+                <div id="loopFadeOverlay" class="loop-fade-overlay"></div>
+            </div>
+            <div class="hub-overlay">
+                <header class="hub-header">
+                    <div class="logo-area">WATERLOO SS ROBOTICS</div>
+                    <div class="nav-rail">
+                        <a href="#" class="nav-pill">About</a>
+                        <a href="/feed" class="nav-pill">Gallery</a>
+                        <a href="/prj" class="nav-pill">Projects</a>
+                        <a href="#" class="nav-pill" id="teamNavBtn">Team</a>
+                        <a href="/contact" class="nav-pill">Contact</a>
+                        <a href="/live" class="nav-pill">Competitions</a>
+                        <a href="/pro" class="nav-pill">Sponsors</a>
+                    </div>
+                    <button id="modeToggleBtn" class="mode-switch">Full Mode</button>
+                </header>
+                <main class="hub-hero">
+                    <div class="hero-block">
+                        <h1 class="hero-title">Engineering precision & innovation</h1>
+                        <p class="hero-subtitle">FIRST Robotics | VEX | National contenders. Built with industrial discipline and competitive drive.</p>
+                    </div>
+                </main>
+                <footer class="hub-footer">
+                    <span>© WSS Robotics Club</span>
+                    <span>Est. 2022 · Research & Development Lab</span>
+                </footer>
+            </div>
+            <div class="future-sections">
+                <div class="section-card">
+                    <div class="card-border"></div>
+                    <h3>About Us</h3>
+                    <p>Waterloo Secondary School Robotics Club designs, builds, and competes with advanced robotic systems. Our lab focuses on mechanical integrity, embedded systems, and autonomous control.</p>
+                </div>
+                <div class="section-card">
+                    <div class="card-border"></div>
+                    <h3>Competitions</h3>
+                    <p>FIRST Robotics Competition (FRC) Team 7810, VEX VRC. 2024 Provincial semi-finalists, ranked top 10 in Ontario for autonomous excellence.</p>
+                </div>
+                <div class="section-card">
+                    <div class="card-border"></div>
+                    <h3>Projects</h3>
+                    <p>Swerve drive modules, computer vision pipeline, industrial-grade manipulators, and real-time telemetry dashboards.</p>
+                </div>
+                <div class="section-card">
+                    <div class="card-border"></div>
+                    <h3>Sponsors</h3>
+                    <p>Supported by Waterloo Manufacturing, Linamar, and the Engineering Society of Ontario.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Popup -->
+    <div class="team-popup-overlay" id="teamPopup">
+        <div class="team-popup">
+            <button class="team-popup-close" id="teamPopupClose">&times;</button>
+            <img src="keysets/team.jpg" alt="WSS Robotics Team">
+            <h2>👥 The WSS Robotics Team</h2>
+            <p>
+                A multidisciplinary crew of <span class="highlight">engineers, programmers, and designers</span>.
+                We bring together mechanical, electrical, and software expertise under one roof.
+                Our culture is built on <span class="highlight">collaboration, iteration, and relentless testing</span>.
+            </p>
+            <p style="margin-top: 0.7rem;">
+                Every member contributes to the full lifecycle — from CAD and machining to
+                firmware and field strategy. We compete, we learn, and we push the boundaries
+                of what a student-built robot can achieve.
+            </p>
+            <div class="sub">Waterloo SS · FRC Team 7810 · VEX VRC</div>
+        </div>
+    </div>
+
+    <script src="handlers/storage.js"></script>
+    <script src="handlers/permission.js"></script>
+    <script src="handlers/device.js"></script>
+    <script src="handlers/mode.js"></script>
+    <script>
+        (function(){
+            if(typeof StorageHandler !== 'undefined') StorageHandler.incrementVisitCount();
+            if(typeof PermissionHandler !== 'undefined') PermissionHandler.initialize();
+            if(typeof DeviceHandler !== 'undefined') DeviceHandler.initialize();
+            if(typeof ModeHandler !== 'undefined') ModeHandler.initialize();
+
+            const introScreen = document.getElementById('intro-screen');
+            const hubContainer = document.getElementById('hub-container');
+            const hubBg = document.querySelector('.hub-bg');
+            const introContentDiv = document.querySelector('.intro-content');
+            const iconImg = document.querySelector('.intro-icon');
+            const titleEl = document.querySelector('.intro-title');
+            const clickText = document.querySelector('.intro-click');
+            const videoStage = document.getElementById('video-stage');
+            const modeToggle = document.getElementById('modeToggleBtn');
+
+            // Team Popup Elements
+            const teamPopup = document.getElementById('teamPopup');
+            const teamNavBtn = document.getElementById('teamNavBtn');
+            const teamPopupClose = document.getElementById('teamPopupClose');
+
+            let introActive = false;
+            let videoPlaybackStarted = false;
+            let fullModeActive = true;
+            let videoElem = null;
+            let audioElem = null;
+
+            // Team Popup Functions
+            function openTeamPopup(e) {
+                if(e) e.preventDefault();
+                teamPopup.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeTeamPopup() {
+                teamPopup.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            // Team Popup Event Listeners
+            if(teamNavBtn) {
+                teamNavBtn.addEventListener('click', openTeamPopup);
+            }
+            if(teamPopupClose) {
+                teamPopupClose.addEventListener('click', closeTeamPopup);
+            }
+            if(teamPopup) {
+                teamPopup.addEventListener('click', function(e) {
+                    if(e.target === this) {
+                        closeTeamPopup();
+                    }
+                });
+            }
+            // Close popup with Escape key
+            document.addEventListener('keydown', function(e) {
+                if(e.key === 'Escape') {
+                    closeTeamPopup();
+                }
+            });
+
+            function syncModeUI(){
+                if(typeof ModeHandler !== 'undefined' && ModeHandler.getMode){
+                    fullModeActive = ModeHandler.getMode() === 'full';
+                    if(modeToggle) modeToggle.innerText = fullModeActive ? 'Full Mode' : 'Detail Mode';
+                    if(!fullModeActive) document.body.classList.add('detail-mode');
+                    else document.body.classList.remove('detail-mode');
+                }
+            }
+
+            function triggerHubAnimations(){
+                if(hubBg && fullModeActive){
+                    hubBg.classList.add('animate-in');
+                } else if(hubBg && !fullModeActive){
+                    hubBg.classList.add('animate-in');
+                }
+            }
+
+            function crossfadeToHub(){
+                if(videoStage) videoStage.style.transition = 'opacity 0.4s ease-out';
+                if(videoStage) videoStage.style.opacity = '0';
+                if(hubContainer){
+                    hubContainer.style.display = 'block';
+                    hubContainer.style.opacity = '0';
+                    setTimeout(() => {
+                        hubContainer.style.transition = 'opacity 0.4s ease-out';
+                        hubContainer.style.opacity = '1';
+                    }, 20);
+                }
+                setTimeout(() => {
+                    if(introScreen) introScreen.style.display = 'none';
+                    if(videoStage) videoStage.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                    triggerHubAnimations();
+                    startBackgroundLoop();
+                }, 450);
+            }
+
+            function positionVideoOverIcon(){
+                const rect = iconImg.getBoundingClientRect();
+                videoStage.style.position = 'absolute';
+                videoStage.style.top = rect.top + 'px';
+                videoStage.style.left = rect.left + 'px';
+                videoStage.style.width = rect.width + 'px';
+                videoStage.style.height = rect.height + 'px';
+                videoStage.style.display = 'flex';
+                videoStage.style.alignItems = 'center';
+                videoStage.style.justifyContent = 'center';
+                videoStage.style.background = '#000000';
+                videoStage.style.opacity = '1';
+            }
+
+            function startVideoAndAudio(){
+                if(videoPlaybackStarted) return;
+                videoPlaybackStarted = true;
+                if(!introScreen || !videoStage || !iconImg) return;
+                positionVideoOverIcon();
+                if(introContentDiv){
+                    introContentDiv.style.opacity = '0';
+                    introContentDiv.style.display = 'none';
+                }
+                videoElem = document.createElement('video');
+                videoElem.src = 'keysets/vidintro.mp4';
+                videoElem.muted = true;
+                videoElem.autoplay = false;
+                videoElem.playsInline = true;
+                videoElem.preload = 'auto';
+                videoElem.style.width = '100%';
+                videoElem.style.height = '100%';
+                videoElem.style.objectFit = 'contain';
+                videoStage.appendChild(videoElem);
+                videoElem.classList.add('enlarge-video');
+                audioElem = new Audio('keysets/audio/vidintroaudio.mp3');
+                audioElem.preload = 'auto';
+                let transitionTriggered = false;
+                const triggerTransition = () => {
+                    if(transitionTriggered) return;
+                    transitionTriggered = true;
+                    crossfadeToHub();
+                };
+                videoElem.addEventListener('ended', function onVideoEnd(){
+                    videoElem.removeEventListener('ended', onVideoEnd);
+                    if(!transitionTriggered){
+                        triggerTransition();
+                    }
+                });
+                const playBoth = () => {
+                    videoElem.play().catch(e => console.warn);
+                    audioElem.play().catch(e => console.warn);
+                };
+                videoElem.addEventListener('canplaythrough', playBoth);
+                videoElem.load();
+            }
+
+            function attachGlobalClick(){
+                const clickHandler = function(e){
+                    if(!introActive) return;
+                    if(videoPlaybackStarted) return;
+                    startVideoAndAudio();
+                    window.removeEventListener('click', clickHandler);
+                    window.removeEventListener('touchstart', clickHandler);
+                };
+                window.addEventListener('click', clickHandler);
+                window.addEventListener('touchstart', clickHandler);
+            }
+
+            function initFullIntro(){
+                introActive = true;
+                introScreen.style.display = 'flex';
+                hubContainer.style.display = 'none';
+                document.body.style.overflow = 'hidden';
+                if(introContentDiv) introContentDiv.style.opacity = '0';
+                if(iconImg) iconImg.style.opacity = '0';
+                if(titleEl) titleEl.style.opacity = '0';
+                if(clickText) clickText.style.opacity = '0';
+                setTimeout(() => {
+                    if(!introActive) return;
+                    if(introContentDiv) introContentDiv.style.opacity = '1';
+                    if(iconImg){
+                        iconImg.style.transition = 'opacity 0.55s cubic-bezier(0.2, 0.9, 0.4, 1.1)';
+                        iconImg.style.opacity = '1';
+                        iconImg.style.animation = 'swingMotion 0.5s ease-in-out forwards';
+                    }
+                    setTimeout(() => {
+                        if(!introActive) return;
+                        if(titleEl){
+                            titleEl.style.transition = 'opacity 0.5s ease-out';
+                            titleEl.style.opacity = '1';
+                            titleEl.style.animation = 'swingMotion 0.5s ease-in-out forwards';
+                        }
+                        setTimeout(() => {
+                            if(!introActive) return;
+                            if(clickText){
+                                clickText.style.transition = 'opacity 0.6s ease';
+                                clickText.style.opacity = '1';
+                            }
+                        }, 400);
+                    }, 380);
+                }, 1000);
+                attachGlobalClick();
+            }
+
+            function startBackgroundLoop(){
+                const bgVideo = document.getElementById('bgVideo');
+                const fadeOverlay = document.getElementById('loopFadeOverlay');
+                if(!bgVideo) return;
+                let loopCount = 0;
+                const handleLoop = () => {
+                    loopCount++;
+                    if(loopCount === 1) return;
+                    fadeOverlay.style.opacity = '1';
+                    setTimeout(() => {
+                        fadeOverlay.style.opacity = '0';
+                    }, 50);
+                };
+                bgVideo.addEventListener('timeupdate', () => {
+                    if(bgVideo.duration && bgVideo.currentTime >= bgVideo.duration - 0.15){
+                        handleLoop();
+                    }
+                });
+                bgVideo.play().catch(e => console.warn);
+            }
+
+            function startExperience(){
+                if(typeof ModeHandler !== 'undefined' && ModeHandler.isFull){
+                    fullModeActive = ModeHandler.isFull();
+                } else {
+                    fullModeActive = true;
+                }
+                if(fullModeActive){
+                    initFullIntro();
+                } else {
+                    if(introScreen) introScreen.style.display = 'none';
+                    hubContainer.style.display = 'block';
+                    hubContainer.style.opacity = '1';
+                    triggerHubAnimations();
+                    document.body.classList.add('detail-mode');
+                    startBackgroundLoop();
+                }
+                syncModeUI();
+            }
+
+            if(modeToggle){
+                modeToggle.addEventListener('click', () => {
+                    if(typeof ModeHandler !== 'undefined' && ModeHandler.toggle){
+                        ModeHandler.toggle();
+                        window.location.reload();
+                    }
+                });
+            }
+            if(typeof DeviceHandler !== 'undefined' && DeviceHandler.getProfile){
+                window.addEventListener('devicechange', (e) => {
+                    if(e.detail && e.detail.type){
+                        document.documentElement.setAttribute('data-device', e.detail.type);
+                    }
+                });
+            }
+            startExperience();
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+Im making the robotics club for waterloo secondary school website
+
+This has to be like absolute peak, no errors, no issues, no ai looks
+
+Solid colors, dont over use gradient effects
+NO comments in  code
+No emojis in UI/Code/Comments/Frontend/Backend
+NO AI LOOK
+Only borders and titles are allowed
+
+This will be all the handlers
+
+handlers\storage.js - For storing information like IP address, theme, visit count
+handlers\permission.js - For allowing audio permission, videos playing without having to go back onto the permissions and much more
+handlers\mode.js - Free Mode or Detail mode, goes through if the user wants the free proper mode to experience the site in full time, detail will just have context, no large css. Just pure text and stuff
+handlers\device.js - Save the Device type and automatically set the site to work and scale to their device
+
+I want a cool Intro
+
+
+When they go on the site
+It will be full black, nothing, just black. Then after like 1 second, keysets\icointro.png will fade in
+then below it "WSS Robotics Club" will fade and swing transistion below
+
+1 second after those 2 transistion, it will fade something saying "Click to Continue"
+
+When click  anywhere
+right where the icon is, keysets\vidintro.mp4 will play and that video is about 5 seconds after the 5 seconds, do a quick flash and then it will move onto the hub
+
+that flash should be as fast and short enough so that it shows proper
+The home page will be like keysets\home.png as the background
+the resolution is like 16:9
+
+it will have that and when scroll down it will show more stuff like about us, contact, gallery, and much more
+
+For now we will do that later onto
+
+Right now where working on
+
+
+index.html
+handlers\device.js
+handlers\mode.js
+handlers\permission.js
+handlers\storage.js
+canva\index.css (holds all the index.html css)
+
+Other files are allowed to be created 
+
+Note
+You could improve anything if you would like
+
+
+CSS STYLE SHEET
+/* ==========================================================================
+  Futuristic Industrial Cyber-Hangar Stylesheet
+  ==========================================================================
+*/
+
+/* 1. Global Variables & Atmosphere Setup */
+:root {
+  /* Dark, gritty base tones */
+  --bg-dark: #07090d;
+  --bg-mid: #141923;
+  --industrial-iron: #1a1d24;
+  --metal-chrome-bright: #ffffff;
+  
+  /* High-intensity sci-fi emissions */
+  --core-blue: #00f0ff;
+  --core-blue-glow: rgba(0, 240, 255, 0.6);
+  --eye-red: #ff0044;
+  --eye-red-glow: rgba(255, 0, 68, 0.8);
+}
+
+/* 2. Base Document Environment */
+body {
+  background: radial-gradient(circle at center, var(--bg-mid) 0%, var(--bg-dark) 90%);
+  color: #a3aab8;
+  font-family: 'Orbitron', 'Segoe UI', -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 3. Overhead Warehouse Lighting Overlay */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 45%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 0%, transparent 100%);
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  z-index: 5;
+}
+
+/* 4. Hangar Layout & Perspective Grid */
+.hangar-squad-container {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr; /* Center position has more visual weight */
+  gap: 60px;
+  width: 90%;
+  max-width: 1400px;
+  align-items: center;
+  perspective: 1200px; /* Establishes 3D camera depth */
+}
+
+/* 5. Base Robot Element Wrapper */
+.robot-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  transition: all 0.5s ease;
+}
+
+/* 6. Squad Depth Framing (Left, Center, Right) */
+.robot-unit.side-left {
+  transform: rotateY(20deg) translateZ(-80px);
+  filter: brightness(0.4) contrast(1.1) blur(0.5px);
+}
+
+.robot-unit.center-leader {
+  transform: translateZ(60px); /* Pops out at the viewer */
+  filter: brightness(1.1) contrast(1.25);
+  z-index: 10;
+}
+
+.robot-unit.side-right {
+  transform: rotateY(-20deg) translateZ(-80px);
+  filter: brightness(0.4) contrast(1.1) blur(0.5px);
+}
+
+/* 7. Metallic Chrome Armor Texture */
+.robot-armor {
+  background: linear-gradient(
+    135deg,
+    #333842 0%,
+    #8e96a5 25%,
+    #181b22 50%,
+    var(--metal-chrome-bright) 75%,
+    #090b0e 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 
+    inset 0 2px 4px rgba(255, 255, 255, 0.4),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.8),
+    0 15px 30px rgba(0, 0, 0, 0.7);
+  border-radius: 6px;
+}
+
+/* Darker armor variety for the flanking grunts */
+.side-left .robot-armor,
+.side-right .robot-armor {
+  background: linear-gradient(
+    135deg,
+    #1c1e24 0%,
+    #404652 30%,
+    #0d0e12 70%,
+    #2e333d 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 8. Light Emitting & Glowing Components */
+
+/* Ominous Red Optics */
+.optics-red {
+  width: 14px;
+  height: 6px;
+  background-color: #ff6699;
+  border-radius: 3px;
+  box-shadow: 
+    0 0 4px #fff,
+    0 0 10px var(--eye-red),
+    0 0 20px var(--eye-red);
+  filter: drop-shadow(0 0 2px var(--eye-red-glow));
+}
+
+/* Blinding Blue Chest Energy Core (Leader Only) */
+.energy-core-blue {
+  width: 75px;
+  height: 75px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 
+    0 0 15px #fff,
+    0 0 30px var(--core-blue),
+    0 0 60px var(--core-blue),
+    0 0 90px var(--core-blue);
+  animation: corePulse 2.5s infinite ease-in-out;
+}
+
+/* Dimmer red insignias on the grunts */
+.insignia-red {
+  width: 50px;
+  height: 30px;
+  background-color: #aa0022;
+  border-radius: 4px;
+  box-shadow: 
+    0 0 8px var(--eye-red),
+    inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* 9. Core Pulsing Animation */
+@keyframes corePulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+    box-shadow: 
+      0 0 15px #fff,
+      0 0 30px var(--core-blue),
+      0 0 60px var(--core-blue);
+  }
+  50% {
+    transform: scale(1.03);
+    filter: brightness(1.3);
+    box-shadow: 
+      0 0 20px #fff,
+      0 0 40px var(--core-blue),
+      0 0 80px var(--core-blue),
+      0 0 110px var(--core-blue);
+  }
+}
+
